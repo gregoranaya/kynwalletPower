@@ -75,7 +75,7 @@ describe('validateRegistration (data-model.md, RegistrationData)', () => {
   const errorsFor = (patch: Partial<RegistrationData>) =>
     validateRegistration({ ...valid, ...patch });
 
-  it('datos válidos → {}', () => {
+  it('FR-004: datos válidos → {}', () => {
     expect(validateRegistration(valid)).toEqual({});
   });
 

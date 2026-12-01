@@ -186,7 +186,7 @@ describe('RegisterForm · US3 Validar los campos antes de enviar', () => {
     ['confirmPassword', 'fullName,email,password'],
     ['terms', 'fullName,email,password,confirmPassword'],
   ] as const)(
-    'el foco va al primer campo con error: %s cuando los anteriores son válidos',
+    'US3-1: el foco va al primer campo con error: %s cuando los anteriores son válidos',
     async (expected, validFields) => {
       const { user, fields, submit } = setup();
       const values = {
@@ -241,7 +241,7 @@ describe('RegisterForm · US3 Validar los campos antes de enviar', () => {
     ['email', `${'a'.repeat(246)}@example.test`, 'Ingresa un correo electrónico válido'],
     ['password', 'x'.repeat(129), 'La contraseña no puede superar 128 caracteres'],
   ] as const)(
-    'Caso límite: %s demasiado largo muestra su mensaje y no registra',
+    'FR-004/FR-005/FR-006: caso límite: %s demasiado largo muestra su mensaje y no registra',
     async (name, value, message) => {
       const { user, stub, fields, fillValid, submit } = setup();
       await fillValid();
@@ -254,7 +254,7 @@ describe('RegisterForm · US3 Validar los campos antes de enviar', () => {
     },
   );
 
-  it('Caso límite: el texto pegado se valida igual que el escrito', async () => {
+  it('FR-009: caso límite: el texto pegado se valida igual que el escrito', async () => {
     const { user, stub, fields, submit } = setup();
     await user.type(fields.fullName, 'Ana Pérez');
     await user.click(fields.email);
@@ -355,7 +355,7 @@ describe('RegisterForm · US6 Elementos fuera del alcance', () => {
 });
 
 describe('RegisterForm · teclado (FR-021)', () => {
-  it('orden de tabulación según contracts/ui-registro.md', async () => {
+  it('FR-021: orden de tabulación según contracts/ui-registro.md', async () => {
     const { user, fields } = setup();
     const [toggle, confirmToggle] = screen.getAllByRole('button', { name: 'Mostrar contraseña' });
     const expected = [

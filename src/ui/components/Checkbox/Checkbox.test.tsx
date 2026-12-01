@@ -42,21 +42,21 @@ describe('Checkbox · props opcionales (research.md R8)', () => {
     expect(checkbox).toHaveAccessibleDescription('Debes aceptar los términos y condiciones');
   });
 
-  it('sin error no marca aria-invalid ni descripción', () => {
+  it('FR-008: sin error no marca aria-invalid ni descripción', () => {
     render(<Controlled />);
     const checkbox = screen.getByRole('checkbox', { name: 'Recordarme' });
     expect(checkbox).not.toHaveAttribute('aria-invalid');
     expect(checkbox).not.toHaveAttribute('aria-describedby');
   });
 
-  it('ref permite enfocar la casilla', () => {
+  it('US3-1: ref permite enfocar la casilla', () => {
     const ref = createRef<HTMLInputElement>();
     render(<Checkbox label="Recordarme" checked={false} onChange={() => {}} ref={ref} />);
     ref.current?.focus();
     expect(screen.getByRole('checkbox')).toHaveFocus();
   });
 
-  it('children se renderiza fuera del <label> y no alterna la casilla al pulsarlo', async () => {
+  it('FR-018: children se renderiza fuera del <label> y no alterna la casilla al pulsarlo', async () => {
     const onChange = vi.fn();
     render(
       <Checkbox

@@ -13,7 +13,7 @@ const filled: RegisterState = {
 };
 
 describe('registerReducer · US1 (data-model.md, RegisterFormState)', () => {
-  it('estado inicial: editing, campos vacíos, casilla desmarcada y nada tocado', () => {
+  it('FR-008: estado inicial: editing, campos vacíos, casilla desmarcada y nada tocado', () => {
     expect(initialRegisterState.status).toBe('editing');
     expect(initialRegisterState.values).toEqual({
       fullName: '',
@@ -26,7 +26,7 @@ describe('registerReducer · US1 (data-model.md, RegisterFormState)', () => {
     expect(initialRegisterState.fieldErrors).toEqual({});
   });
 
-  it('values: change guarda el texto del campo', () => {
+  it('FR-003: values: change guarda el texto del campo', () => {
     const next = registerReducer(initialRegisterState, {
       type: 'change',
       field: 'fullName',
@@ -35,7 +35,7 @@ describe('registerReducer · US1 (data-model.md, RegisterFormState)', () => {
     expect(next.values.fullName).toBe('Ana');
   });
 
-  it('values: toggleTerms guarda acceptedTerms', () => {
+  it('FR-008: values: toggleTerms guarda acceptedTerms', () => {
     const next = registerReducer(initialRegisterState, { type: 'toggleTerms', checked: true });
     expect(next.values.acceptedTerms).toBe(true);
   });
@@ -57,7 +57,7 @@ describe('registerReducer · US1 (data-model.md, RegisterFormState)', () => {
     expect(next.fieldErrors.acceptedTerms).toBe(MESSAGES.TERMS_REQUIRED);
   });
 
-  it('result success no cambia el estado (la vista navega)', () => {
+  it('FR-011: result success no cambia el estado (la vista navega)', () => {
     const submitting = registerReducer(filled, { type: 'submit' });
     expect(
       registerReducer(submitting, {
@@ -85,12 +85,12 @@ describe('registerReducer · US2 rechazos (data-model.md, RegisterFormState.subm
     },
   );
 
-  it('rechazo: no muestra errores de "campo requerido" en las contraseñas vaciadas', () => {
+  it('FR-016: rechazo: no muestra errores de "campo requerido" en las contraseñas vaciadas', () => {
     const next = registerReducer(submitting, { type: 'result', result: { kind: 'email-taken' } });
     expect(next.fieldErrors).toEqual({});
   });
 
-  it('invalid → editing con los errores visibles', () => {
+  it('U1: invalid → editing con los errores visibles', () => {
     const inconsistent = registerReducer(
       { ...submitting, values: { ...submitting.values, acceptedTerms: false } },
       { type: 'result', result: { kind: 'invalid' } },
@@ -99,7 +99,7 @@ describe('registerReducer · US2 rechazos (data-model.md, RegisterFormState.subm
     expect(inconsistent.fieldErrors.acceptedTerms).toBe(MESSAGES.TERMS_REQUIRED);
   });
 
-  it('change en estado error → editing y submitError en null', () => {
+  it('US2-4: change en estado error → editing y submitError en null', () => {
     const error = registerReducer(submitting, { type: 'result', result: { kind: 'email-taken' } });
     const next = registerReducer(error, {
       type: 'change',
@@ -112,13 +112,13 @@ describe('registerReducer · US2 rechazos (data-model.md, RegisterFormState.subm
 });
 
 describe('registerReducer · US3 validación en línea (RegisterFormState.touched, .fieldErrors)', () => {
-  it('blur marca el campo como tocado y muestra solo su error', () => {
+  it('FR-009: blur marca el campo como tocado y muestra solo su error', () => {
     const next = registerReducer(initialRegisterState, { type: 'blur', field: 'email' });
     expect(next.touched.email).toBe(true);
     expect(next.fieldErrors).toEqual({ email: MESSAGES.EMAIL_REQUIRED });
   });
 
-  it('los campos no tocados no muestran errores al escribir', () => {
+  it('FR-009: los campos no tocados no muestran errores al escribir', () => {
     const next = registerReducer(initialRegisterState, {
       type: 'change',
       field: 'email',
@@ -148,7 +148,7 @@ describe('registerReducer · US3 validación en línea (RegisterFormState.touche
 });
 
 describe('registerReducer · US6 aviso (RegisterFormState.notice)', () => {
-  it('showNotice asigna notice y submit lo limpia', () => {
+  it('US6-1: showNotice asigna notice y submit lo limpia', () => {
     const withNotice = registerReducer(filled, { type: 'showNotice', message: 'Próximamente' });
     expect(withNotice.notice).toBe('Próximamente');
     expect(registerReducer(withNotice, { type: 'submit' }).notice).toBeNull();

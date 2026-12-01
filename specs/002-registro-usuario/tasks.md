@@ -358,3 +358,10 @@ Cada incremento termina con `npm test` en verde y sin romper las historias anter
 - Commit after each task or logical group, referenciando el ID de tarea y el requisito (Constitución 9.2), p. ej. `feat(registro): T036 adaptador de registro simulado (FR-011)`
 - Stop at any checkpoint to validate story independently
 - No agregar dependencias nuevas (plan.md, Constitution Check 7)
+
+---
+
+## Phase 10: Convergence
+
+- [X] T071 Garantizar que el mensaje de éxito de `/login` se anuncie al llegar desde el registro: asociarlo al campo "Correo electrónico", que recibe el foco (`aria-describedby` en `src/ui/features/login/LoginForm.tsx`), o publicarlo en una región `role="status"` que ya exista antes de llenarla; agregar en `src/ui/features/login/LoginForm.test.tsx` una prueba que verifique que el correo enfocado tiene el mensaje como descripción accesible per FR-011 (partial)
+- [X] T072 Anteponer el ID del requisito, escenario o regla de contrato a cada `it(...)` de 002 que no lo tiene, en `src/infrastructure/DemoAccountStore.test.ts`, `src/infrastructure/InMemorySecurityEventLogger.test.ts`, `src/ui/features/registro/TermsDialog.test.tsx`, `src/ui/features/registro/registerReducer.test.ts`, `src/ui/components/Checkbox/Checkbox.test.tsx`, `src/ui/layout/BrandPanel/BrandPanel.test.tsx`, `src/ui/routing/useRoute.test.ts`, `src/ui/features/login/loginReducer.test.ts`, `src/ui/features/login/LoginForm.test.tsx` y las auditorías `axe` de `src/App.test.tsx` per tasks.md Format / Constitution 9.2 (partial)

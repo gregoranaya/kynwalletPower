@@ -181,13 +181,13 @@ describe('App · US5 navegación (contracts/routing.md)', () => {
 });
 
 describe('App · accesibilidad del registro (FR-022, SC-006)', () => {
-  it('/registro en estado inicial sin violaciones', async () => {
+  it('SC-006: /registro en estado inicial sin violaciones', async () => {
     window.history.replaceState(null, '', '/registro');
     const { container } = renderRealApp();
     await expectNoA11yViolations(container);
   });
 
-  it('/registro con errores y aviso visibles sin violaciones', async () => {
+  it('SC-006: /registro con errores y aviso visibles sin violaciones', async () => {
     window.history.replaceState(null, '', '/registro');
     const user = userEvent.setup();
     const { container } = renderRealApp();
@@ -196,7 +196,7 @@ describe('App · accesibilidad del registro (FR-022, SC-006)', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('/registro con correo duplicado sin violaciones', async () => {
+  it('SC-006: /registro con correo duplicado sin violaciones', async () => {
     window.history.replaceState(null, '', '/registro');
     const user = userEvent.setup();
     const { container } = renderRealApp();
@@ -210,7 +210,7 @@ describe('App · accesibilidad del registro (FR-022, SC-006)', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('/registro con el diálogo de términos abierto sin violaciones', async () => {
+  it('SC-006: /registro con el diálogo de términos abierto sin violaciones', async () => {
     window.history.replaceState(null, '', '/registro');
     const user = userEvent.setup();
     const { container } = renderRealApp();
@@ -218,7 +218,7 @@ describe('App · accesibilidad del registro (FR-022, SC-006)', () => {
     await expectNoA11yViolations(container);
   });
 
-  it('/login con el mensaje de éxito sin violaciones', async () => {
+  it('SC-006: /login con el mensaje de éxito sin violaciones', async () => {
     window.history.replaceState(null, '', '/registro');
     const user = userEvent.setup();
     const { container } = renderRealApp();

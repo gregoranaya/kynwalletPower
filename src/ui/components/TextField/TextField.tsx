@@ -14,10 +14,13 @@ export function TextField({
   endAdornment,
   ref,
   className,
+  'aria-describedby': describedBy,
   ...inputProps
 }: TextFieldProps) {
   const inputId = useId();
   const errorId = `${inputId}-error`;
+  // El error del campo se combina con descripciones externas (p. ej. el mensaje de éxito, 002 FR-011).
+  const descriptions = [error ? errorId : undefined, describedBy].filter(Boolean).join(' ');
   return (
     <div className={[styles.field, className].filter(Boolean).join(' ')}>
       <label htmlFor={inputId} className={styles.label}>
@@ -30,7 +33,7 @@ export function TextField({
           ref={ref}
           className={styles.input}
           aria-invalid={error ? true : undefined}
-          aria-describedby={error ? errorId : undefined}
+          aria-describedby={descriptions || undefined}
         />
         {endAdornment}
       </div>

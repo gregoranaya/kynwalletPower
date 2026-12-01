@@ -116,7 +116,7 @@ describe('loginReducer · mensaje de éxito del registro (002, data-model.md Log
     'Tu cuenta fue creada. Inicia sesión para continuar.',
   );
 
-  it('createInitialLoginState asigna el mensaje; sin argumento queda en null', () => {
+  it('M2: createInitialLoginState asigna el mensaje; sin argumento queda en null', () => {
     expect(withMessage.successMessage).toBe('Tu cuenta fue creada. Inicia sesión para continuar.');
     expect(createInitialLoginState().successMessage).toBeNull();
     expect(initialLoginState.successMessage).toBeNull();
@@ -131,7 +131,7 @@ describe('loginReducer · mensaje de éxito del registro (002, data-model.md Log
     expect(loginReducer(withMessage, { type: 'submit' }).successMessage).toBeNull();
   });
 
-  it('logout vuelve al estado inicial sin mensaje', () => {
+  it('FR-011b: logout vuelve al estado inicial sin mensaje', () => {
     expect(loginReducer(withMessage, { type: 'logout' }).successMessage).toBeNull();
   });
 });

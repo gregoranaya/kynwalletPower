@@ -37,7 +37,7 @@ describe('BrandPanel (contracts/ui-registro.md, Panel de marca)', () => {
     expect(container.firstElementChild).toHaveClass('hiddenOnMobile');
   });
 
-  it('sin hideOnMobile no aplica esa clase', () => {
+  it('FR-023: sin hideOnMobile no aplica esa clase', () => {
     const { container } = renderPanel();
     expect(container.firstElementChild).not.toHaveClass('hiddenOnMobile');
   });

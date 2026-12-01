@@ -283,6 +283,17 @@ describe('LoginForm · mensaje de éxito del registro (002 FR-011, contracts/rou
     expect(email).toHaveFocus();
   });
 
+  it('FR-011: el correo enfocado tiene el mensaje como descripción accesible, para que se anuncie', () => {
+    const { email } = setupWithMessage();
+    expect(email).toHaveAccessibleDescription(MESSAGE);
+  });
+
+  it('FR-011: al descartar el mensaje, el correo deja de tener esa descripción', async () => {
+    const { user, email } = setupWithMessage();
+    await user.type(email, 'a');
+    expect(email).not.toHaveAccessibleDescription();
+  });
+
   it('US1-3: desaparece al editar un campo', async () => {
     const { user, email } = setupWithMessage();
     await user.type(email, 'a');
@@ -295,7 +306,7 @@ describe('LoginForm · mensaje de éxito del registro (002 FR-011, contracts/rou
     expect(screen.queryByText(MESSAGE)).not.toBeInTheDocument();
   });
 
-  it('sin la prop no hay mensaje ni foco automático', () => {
+  it('FR-011b: sin la prop no hay mensaje ni foco automático', () => {
     render(<LoginForm authenticate={createAuthStub().authenticate} />);
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
     expect(screen.getByLabelText('Correo electrónico')).not.toHaveFocus();

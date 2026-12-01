@@ -8,25 +8,25 @@ const NEW_ACCOUNT = {
 };
 
 describe('DemoAccountStore (data-model.md, DemoAccountStore)', () => {
-  it('isAvailable() es false si la configuración es inválida (null)', () => {
+  it('FR-024: isAvailable() es false si la configuración es inválida (null)', () => {
     expect(new DemoAccountStore(null).isAvailable()).toBe(false);
   });
 
-  it('isAvailable() es true con un arreglo de cuentas', () => {
+  it('FR-011: isAvailable() es true con un arreglo de cuentas', () => {
     expect(new DemoAccountStore([TEST_ACCOUNT]).isAvailable()).toBe(true);
   });
 
-  it('findByEmail ignora mayúsculas y espacios periféricos', () => {
+  it('FR-005: findByEmail ignora mayúsculas y espacios periféricos', () => {
     const store = new DemoAccountStore([TEST_ACCOUNT]);
     expect(store.findByEmail('  STEVEN.Luna@Example.test ')).toEqual(TEST_ACCOUNT);
     expect(store.findByEmail('nadie@example.test')).toBeUndefined();
   });
 
-  it('findByEmail devuelve undefined si el almacén no está disponible', () => {
+  it('FR-024: findByEmail devuelve undefined si el almacén no está disponible', () => {
     expect(new DemoAccountStore(null).findByEmail(TEST_ACCOUNT.email)).toBeUndefined();
   });
 
-  it('add agrega una cuenta que luego se encuentra', () => {
+  it('FR-011a: add agrega una cuenta que luego se encuentra', () => {
     const store = new DemoAccountStore([TEST_ACCOUNT]);
     store.add(NEW_ACCOUNT);
     expect(store.findByEmail('ANA.PEREZ@example.test')).toEqual(NEW_ACCOUNT);
@@ -38,11 +38,11 @@ describe('DemoAccountStore (data-model.md, DemoAccountStore)', () => {
     expect(store.findByEmail(TEST_ACCOUNT.email)).toEqual(TEST_ACCOUNT);
   });
 
-  it('add lanza un error si el almacén no está disponible', () => {
+  it('FR-024: add lanza un error si el almacén no está disponible', () => {
     expect(() => new DemoAccountStore(null).add(NEW_ACCOUNT)).toThrow();
   });
 
-  it('no se ve afectado por cambios posteriores al arreglo inicial', () => {
+  it('FR-014: no se ve afectado por cambios posteriores al arreglo inicial', () => {
     const initial = [TEST_ACCOUNT];
     const store = new DemoAccountStore(initial);
     initial.pop();

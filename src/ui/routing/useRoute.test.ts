@@ -42,7 +42,7 @@ describe('useRoute (contracts/routing.md)', () => {
     expect(result.current.route).toBe('/registro');
   });
 
-  it('elimina el listener de popstate al desmontar', () => {
+  it('N4: elimina el listener de popstate al desmontar', () => {
     const remove = vi.spyOn(window, 'removeEventListener');
     const { unmount } = renderHook(() => useRoute());
     unmount();

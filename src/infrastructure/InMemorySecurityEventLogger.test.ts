@@ -4,7 +4,7 @@ import { InMemorySecurityEventLogger } from './InMemorySecurityEventLogger';
 const at = '2026-12-01T10:00:00.000Z';
 
 describe('InMemorySecurityEventLogger (contracts/security-events.md)', () => {
-  it('record guarda los eventos y events() los devuelve en orden de llegada', () => {
+  it('FR-016a: record guarda los eventos y events() los devuelve en orden de llegada', () => {
     const logger = new InMemorySecurityEventLogger();
     logger.record({ type: 'login_succeeded', occurredAt: at });
     logger.record({ type: 'registration_rejected', reason: 'email-taken', occurredAt: at });
@@ -14,7 +14,7 @@ describe('InMemorySecurityEventLogger (contracts/security-events.md)', () => {
     ]);
   });
 
-  it('guarda una copia: modificar el evento original no altera el registro', () => {
+  it('FR-016a: guarda una copia: modificar el evento original no altera el registro', () => {
     const logger = new InMemorySecurityEventLogger();
     const event: SecurityEvent = { type: 'login_succeeded', occurredAt: at };
     logger.record(event);
@@ -22,7 +22,7 @@ describe('InMemorySecurityEventLogger (contracts/security-events.md)', () => {
     expect(logger.events()[0]?.occurredAt).toBe(at);
   });
 
-  it('events() devuelve una copia que no altera el logger', () => {
+  it('FR-016a: events() devuelve una copia que no altera el logger', () => {
     const logger = new InMemorySecurityEventLogger();
     logger.record({ type: 'login_succeeded', occurredAt: at });
     const copy = logger.events() as SecurityEvent[];
@@ -30,7 +30,7 @@ describe('InMemorySecurityEventLogger (contracts/security-events.md)', () => {
     expect(logger.events()).toHaveLength(1);
   });
 
-  it('8.7: countBy cuenta los eventos de un tipo (métrica)', () => {
+  it('FR-016a (8.7): countBy cuenta los eventos de un tipo (métrica)', () => {
     const logger = new InMemorySecurityEventLogger();
     logger.record({ type: 'login_failed', reason: 'invalid-credentials', occurredAt: at });
     logger.record({ type: 'login_failed', reason: 'unavailable', occurredAt: at });
