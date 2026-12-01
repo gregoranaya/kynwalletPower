@@ -111,8 +111,9 @@ mensaje de cada caso.
    se muestra "Debes aceptar los términos y condiciones" junto a la casilla y no se ejecuta el
    registro.
 4. **Given** un intento rechazado, **When** se muestra el error, **Then** el nombre y el correo
-   se conservan, los dos campos de contraseña se vacían y el foco se coloca en el primer campo
-   que requiere atención.
+   se conservan, los dos campos de contraseña se vacían y el foco se coloca en el campo
+   "Correo electrónico" si el correo ya existe, o en "Nombre completo" si el servicio no está
+   disponible.
 
 ---
 
@@ -129,10 +130,11 @@ contraseña corta, y se verifican los mensajes asociados a cada campo.
 
 **Acceptance Scenarios**:
 
-1. **Given** todos los campos vacíos, **When** la persona presiona "Crear cuenta", **Then** se
-   muestran "Ingresa tu nombre completo", "Ingresa tu correo electrónico", "Ingresa tu
-   contraseña" y "Confirma tu contraseña" junto a cada campo, no se ejecuta el registro y el foco
-   se mueve al primer campo con error.
+1. **Given** todos los campos vacíos y la casilla de términos sin marcar, **When** la persona
+   presiona "Crear cuenta", **Then** se muestran "Ingresa tu nombre completo", "Ingresa tu correo
+   electrónico", "Ingresa tu contraseña", "Confirma tu contraseña" y "Debes aceptar los términos
+   y condiciones" junto a cada campo y a la casilla, no se ejecuta el registro y el foco se mueve
+   al primer campo con error.
 2. **Given** un correo sin formato válido (por ejemplo, "usuario@" o "usuario.com"), **When** la
    persona sale del campo o envía el formulario, **Then** se muestra "Ingresa un correo
    electrónico válido".
@@ -231,8 +233,9 @@ con el mismo criterio que `001-login-billetera`.
   128 caracteres): se rechaza con mensaje de validación y no se ejecuta el registro.
 - La persona pega texto en los campos, incluidas las contraseñas: se acepta y se valida igual que
   el texto escrito.
-- La configuración de cuentas de demostración no está disponible: la pantalla muestra "Servicio
-  de registro no disponible. Intenta más tarde." sin exponer detalles internos.
+- La configuración de cuentas de demostración no está disponible: la pantalla se carga
+  normalmente y, al presionar "Crear cuenta" con datos válidos, muestra "Servicio de registro no
+  disponible. Intenta más tarde." sin exponer detalles internos.
 - La persona recarga la página después de registrarse: las cuentas creadas en la sesión se
   pierden (no existe persistencia) y `/login` se muestra sin mensaje de éxito.
 - La persona entra directamente a una dirección desconocida: se muestra la pantalla de inicio de
@@ -293,7 +296,12 @@ con el mismo criterio que `001-login-billetera`.
 - **FR-015**: El sistema NO DEBE registrar ni mostrar las contraseñas en mensajes, registros de
   diagnóstico, URL ni almacenamiento del navegador.
 - **FR-016**: Tras un intento rechazado, el sistema DEBE conservar el nombre y el correo, vaciar
-  ambos campos de contraseña y mover el foco al primer campo que requiere atención.
+  ambos campos de contraseña y mover el foco a "Correo electrónico" si el correo ya existe, o a
+  "Nombre completo" si el servicio no está disponible.
+- **FR-016a**: El sistema DEBE registrar como eventos de seguridad estructurados cada registro
+  exitoso y cada registro rechazado (con el motivo), y también cada inicio de sesión exitoso o
+  fallido de `001-login-billetera` (Constitución 5.5 y 8.7). Los eventos NO DEBEN incluir
+  nombre, correo, contraseña ni ningún otro dato personal.
 
 **Contraseñas**
 
@@ -333,6 +341,9 @@ con el mismo criterio que `001-login-billetera`.
 - **Solicitud de registro**: datos ingresados en el formulario (nombre, correo, contraseña,
   confirmación y aceptación de términos) y su resultado: error de validación, correo duplicado o
   registro exitoso. No se persiste.
+- **Evento de seguridad**: registro estructurado de un resultado de registro o de inicio de
+  sesión. Atributos: tipo de evento, motivo (cuando es un rechazo o un fallo) y fecha y hora. No
+  contiene datos personales. Vive en memoria durante la sesión.
 
 ## Success Criteria *(mandatory)*
 

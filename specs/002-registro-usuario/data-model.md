@@ -91,3 +91,17 @@ cualquiera --showNotice---------> mismo estado con notice
 Se agrega `successMessage: string \| null`, que se inicializa con la prop recibida de `App`. Las
 acciones `change` y `submit` lo ponen en `null` (US1-3). `logout` vuelve al estado inicial sin
 mensaje.
+
+## SecurityEvent (dominio, valor)
+
+Evento estructurado que registran los casos de uso `register` y `authenticate` (FR-016a,
+research R12).
+
+| Campo | Tipo | Reglas |
+|---|---|---|
+| `type` | `'login_succeeded' \| 'login_failed' \| 'registration_succeeded' \| 'registration_rejected'` | Obligatorio |
+| `reason` | `'invalid-credentials' \| 'unavailable' \| 'email-taken' \| 'invalid'` | Obligatorio en `login_failed` (`invalid-credentials` o `unavailable`) y en `registration_rejected` (`email-taken`, `invalid` o `unavailable`); ausente en los tipos `_succeeded` |
+| `occurredAt` | string ISO 8601 | Obligatorio; lo asigna el caso de uso con un reloj inyectable para las pruebas |
+
+**Invariante**: un evento NO DEBE contener ningún otro campo. En particular, nunca lleva nombre,
+correo, contraseña ni `displayName` (Constitución 5.4 y 5.5).

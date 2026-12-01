@@ -23,7 +23,7 @@ export function useRoute(): { route: Route; navigate: (to: Route) => void };
 | N1 | Carga inicial en `/registro` | `route === '/registro'` |
 | N2 | Carga inicial en una ruta desconocida | `history.replaceState` a `/login`; `route === '/login'` |
 | N3 | `navigate('/login')` | `history.pushState` a `/login`; `route` se actualiza |
-| N4 | El usuario pulsa atrás o adelante (`popstate`) | `route` refleja la nueva dirección (US5-4) |
+| N4 | El usuario pulsa atrás o adelante (`popstate`) | `route` refleja la nueva dirección (US5-3) |
 | N5 | Cambio de ruta | `document.title` cambia según la tabla, y el foco va al título (`h1`) de la pantalla nueva, salvo en N6 |
 | N6 | Llegada a `/login` tras un registro exitoso | El foco va al campo "Correo electrónico" y el mensaje de éxito se anuncia por `role=status` |
 

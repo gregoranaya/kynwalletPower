@@ -47,7 +47,7 @@ enviar, y desaparecen al corregir.
 |---|---|---|
 | Diálogo | `dialog` modal "Términos y condiciones" | Abre con el enlace; Escape lo cierra |
 | Contenido | Texto de ejemplo de la demostración | — |
-| Cerrar | `button` "Cerrar" | Al cerrar, el foco vuelve a "términos y condiciones" y el formulario conserva sus datos (US5-3) |
+| Cerrar | `button` "Cerrar" | Al cerrar, el foco vuelve a "términos y condiciones" y el formulario conserva sus datos (US5-4) |
 
 ## Pantalla de inicio de sesión tras el registro
 

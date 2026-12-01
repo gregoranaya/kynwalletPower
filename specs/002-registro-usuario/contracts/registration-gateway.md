@@ -27,7 +27,11 @@ export interface RegistrationGateway {
 
 // src/application/register.ts
 export type Register = (data: RegistrationData) => Promise<RegisterResult>;
-export function createRegister(gateway: RegistrationGateway): Register;
+export function createRegister(
+  gateway: RegistrationGateway,
+  logger: SecurityEventLogger, // contracts/security-events.md
+  now?: () => Date,
+): Register;
 ```
 
 El puerto recibe `NewAccount`: solo lo que se guarda, ya validado y normalizado. La confirmación
@@ -40,6 +44,7 @@ y la aceptación de términos se resuelven en el caso de uso.
 | U1 | Datos que incumplen `validateRegistration` | `invalid`; NO DEBE llamar al gateway |
 | U2 | Datos válidos | Llama al gateway una vez con `email` normalizado y `fullName` recortado; devuelve lo que responda el gateway |
 | U3 | El gateway lanza una excepción | `unavailable`; la promesa NO DEBE rechazarse |
+| U4 | Cualquier resultado, incluido U1 | Registra un evento según contracts/security-events.md (E3, E4) |
 
 ## Comportamiento obligatorio de toda implementación del puerto
 

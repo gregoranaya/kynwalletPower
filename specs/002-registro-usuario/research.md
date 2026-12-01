@@ -20,7 +20,7 @@ nuevo.
   - `react-router`: es el estándar, pero agrega una dependencia y su auditoría para usar el 5 %
     de su API. Se reconsidera si aparecen rutas con parámetros o rutas protegidas.
   - Rutas con hash (`#/registro`): no cumplen el requisito de negocio 5, que pide `/login`.
-  - Estado de React sin URL: no cumple el requisito 5 ni el escenario US5-4 (atrás y adelante).
+  - Estado de React sin URL: no cumple el requisito 5 ni el escenario US5-3 (atrás y adelante).
 
 ## R2. Mensaje de éxito tras el registro (FR-011, FR-011b)
 
@@ -99,7 +99,7 @@ nuevo.
 - **Alternatives considered**: un mensaje genérico ("No pudimos crear la cuenta"); contradice
   FR-013 y US2-1.
 
-## R7. Diálogo de términos y condiciones (FR-018, US5-3)
+## R7. Diálogo de términos y condiciones (FR-018, US5-4)
 
 - **Decision**: `TermsDialog` con el elemento nativo `<dialog>` y `showModal()`. Tiene un título
   ("Términos y condiciones"), un texto de ejemplo y un botón "Cerrar"; Escape también lo cierra.
@@ -160,8 +160,30 @@ nuevo.
 
 - **Decision**: igual que el login. Al enviar con errores, el foco va al primer campo inválido en
   el orden nombre → correo → contraseña → confirmación → casilla. Tras `email-taken`, el foco va
-  al correo y ambas contraseñas se vacían (FR-016). Mientras se envía, el botón muestra
+  al correo y ambas contraseñas se vacían; tras `unavailable`, el foco va a "Nombre completo"
+  (FR-016). Mientras se envía, el botón muestra
   "Creando cuenta…" con `aria-busy` y un `ref` evita envíos dobles. Al llegar a `/login` tras el
   registro, el foco va al campo de correo y el mensaje de éxito se anuncia con `role=status`.
 - **Rationale**: es la conducta que los usuarios ya conocen del login (Constitución 8.4 y FR-021).
 - **Alternatives considered**: ninguna relevante.
+
+## R12. Eventos de seguridad y observabilidad (FR-016a; Constitución 5.5 y 8.7)
+
+- **Decision**: un puerto `SecurityEventLogger` en `application/ports/` con un único método
+  `record(event: SecurityEvent): void`. Los casos de uso `register` y `authenticate` lo reciben por
+  inyección y registran un evento por cada resultado. El adaptador de la demo,
+  `InMemorySecurityEventLogger`, guarda los eventos como objetos estructurados (`type`, `reason`,
+  `occurredAt`) y ofrece `countBy(type)` como métrica. `main.tsx` crea una sola instancia y la
+  comparte. Los eventos nunca llevan nombre, correo ni contraseña.
+- **Rationale**: la constitución obliga a registrar los eventos de seguridad de forma estructurada
+  (5.5) y a emitir logs y métricas (8.7). El login de `001` no lo hacía. Un puerto deja la
+  implementación sustituible (DIP): en un despliegue real se cambia por un adaptador que envíe los
+  eventos a un colector, sin tocar los casos de uso. Registrar en la capa de aplicación, y no en
+  la UI, garantiza que ningún camino se salte el evento.
+- **Alternatives considered**:
+  - `console.info` con JSON: rompe la regla `no-console` del proyecto y no deja verificar los
+    eventos en pruebas sin espiar la consola.
+  - Registrar el correo con un hash para correlacionar intentos: sigue siendo un dato personal
+    derivado (5.4); sin backend no aporta nada.
+  - Una excepción formal a 5.5 y 8.7: el puerto cuesta poco y deja resuelto el patrón para
+    cuando exista backend.
