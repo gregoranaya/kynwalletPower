@@ -74,7 +74,7 @@ nuevo.
 
 ## R5. Validación en el caso de uso
 
-- **Decision**: `createRegister(gateway)` vuelve a ejecutar `validateRegistration` antes de
+- **Decision**: `createRegister(gateway, logger, now)` vuelve a ejecutar `validateRegistration` antes de
   llamar al gateway. Si hay errores, responde `{ kind: 'invalid' }` sin escribir. Si no, normaliza
   el correo (`normalizeEmail`) y recorta el nombre. Cualquier excepción del gateway se convierte
   en `{ kind: 'unavailable' }`, igual que `authenticate`.

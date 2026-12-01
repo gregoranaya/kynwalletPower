@@ -14,13 +14,28 @@ import styles from './LoginForm.module.css';
 
 type LoginFormProps = {
   authenticate: Authenticate;
+  /** Mensaje del registro exitoso (002 FR-011, contracts/routing.md M2). */
+  successMessage?: string | null;
+  /** "Regístrate" navega a /registro (002 FR-019). */
+  onNavigateToRegister?: () => void;
 };
 
-export function LoginForm({ authenticate }: LoginFormProps) {
-  const { state, change, blur, submit, logout, toggleRemember, showNotice } =
-    useLoginForm(authenticate);
+export function LoginForm({
+  authenticate,
+  successMessage = null,
+  onNavigateToRegister,
+}: LoginFormProps) {
+  const { state, change, blur, submit, logout, toggleRemember, showNotice } = useLoginForm(
+    authenticate,
+    successMessage,
+  );
   const emailRef = useRef<HTMLInputElement>(null);
   const passwordRef = useRef<HTMLInputElement>(null);
+
+  // 002 N6: al llegar tras un registro exitoso, el foco va al correo.
+  useEffect(() => {
+    if (successMessage) emailRef.current?.focus();
+  }, [successMessage]);
 
   // US2-4: tras credenciales incorrectas, el foco vuelve a la contraseña.
   useEffect(() => {
@@ -45,9 +60,13 @@ export function LoginForm({ authenticate }: LoginFormProps) {
   return (
     <form className={styles.form} noValidate onSubmit={handleSubmit}>
       <div className={styles.heading}>
-        <h1 className={styles.title}>Bienvenido de nuevo</h1>
+        <h1 className={styles.title} tabIndex={-1}>
+          Bienvenido de nuevo
+        </h1>
         <p className={styles.subtitle}>Ingresa a tu cuenta para continuar</p>
       </div>
+
+      {state.successMessage && <Alert tone="info">{state.successMessage}</Alert>}
 
       <TextField
         label="Correo electrónico"
@@ -108,7 +127,7 @@ export function LoginForm({ authenticate }: LoginFormProps) {
 
       <p className={styles.footer}>
         ¿No tienes cuenta?
-        <Button variant="link" onClick={notAvailable}>
+        <Button variant="link" onClick={onNavigateToRegister}>
           Regístrate
         </Button>
       </p>

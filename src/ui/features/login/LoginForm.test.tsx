@@ -179,7 +179,7 @@ describe('LoginForm · US3 Validar los campos antes de enviar', () => {
 });
 
 describe('LoginForm · US5 Elementos del diseño fuera de alcance', () => {
-  it.each(['¿Olvidaste tu contraseña?', 'Google', 'Apple', 'Regístrate'])(
+  it.each(['¿Olvidaste tu contraseña?', 'Google', 'Apple'])(
     'US5-1: "%s" muestra el aviso y conserva los datos',
     async (name) => {
       const { user, stub, email, password } = setup();
@@ -260,5 +260,59 @@ describe('LoginForm · seguridad (FR-012)', () => {
 
     setItem.mockRestore();
     consoleSpies.forEach((spy) => spy.mockRestore());
+  });
+});
+
+describe('LoginForm · mensaje de éxito del registro (002 FR-011, contracts/routing.md M2–M3)', () => {
+  const MESSAGE = 'Tu cuenta fue creada. Inicia sesión para continuar.';
+
+  function setupWithMessage() {
+    const user = userEvent.setup();
+    const stub = createAuthStub({ kind: 'invalid-credentials' });
+    render(<LoginForm authenticate={stub.authenticate} successMessage={MESSAGE} />);
+    return { user, email: screen.getByLabelText('Correo electrónico') };
+  }
+
+  it('M2: se muestra con role="status"', () => {
+    setupWithMessage();
+    expect(screen.getByRole('status')).toHaveTextContent(MESSAGE);
+  });
+
+  it('N6: el foco inicial va al campo de correo', () => {
+    const { email } = setupWithMessage();
+    expect(email).toHaveFocus();
+  });
+
+  it('US1-3: desaparece al editar un campo', async () => {
+    const { user, email } = setupWithMessage();
+    await user.type(email, 'a');
+    expect(screen.queryByText(MESSAGE)).not.toBeInTheDocument();
+  });
+
+  it('US1-3: desaparece al enviar', async () => {
+    const { user } = setupWithMessage();
+    await user.click(screen.getByRole('button', { name: 'Iniciar sesión' }));
+    expect(screen.queryByText(MESSAGE)).not.toBeInTheDocument();
+  });
+
+  it('sin la prop no hay mensaje ni foco automático', () => {
+    render(<LoginForm authenticate={createAuthStub().authenticate} />);
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Correo electrónico')).not.toHaveFocus();
+  });
+});
+
+describe('LoginForm · navegación al registro (002 FR-019)', () => {
+  it('US5-2: "Regístrate" llama a onNavigateToRegister y no muestra el aviso', async () => {
+    const onNavigateToRegister = vi.fn();
+    render(
+      <LoginForm
+        authenticate={createAuthStub().authenticate}
+        onNavigateToRegister={onNavigateToRegister}
+      />,
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Regístrate' }));
+    expect(onNavigateToRegister).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
   });
 });

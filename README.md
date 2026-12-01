@@ -1,15 +1,23 @@
-# KynWallet · Inicio de sesión (demo)
+# KynWallet · Inicio de sesión y registro (demo)
 
-Demostración funcional, solo del lado del cliente, de la pantalla de inicio de sesión de la
-billetera virtual KynWallet. Reproduce el diseño de Figma
-([01 · Login](https://www.figma.com/design/f7uDsv8sh6ZOtK2OitTqtg/Billetera-Virtual---Prototipos?node-id=2-2)),
-valida los campos y simula la autenticación contra cuentas ficticias, sin backend ni base de datos.
+Demostración funcional, solo del lado del cliente, de las pantallas de inicio de sesión y de
+registro de la billetera virtual KynWallet. Reproduce los diseños de Figma
+([01 · Login](https://www.figma.com/design/f7uDsv8sh6ZOtK2OitTqtg/Billetera-Virtual---Prototipos?node-id=2-2)
+y [04 · Registro](https://www.figma.com/design/f7uDsv8sh6ZOtK2OitTqtg/Billetera-Virtual---Prototipos?node-id=31-2)),
+valida los campos y simula la autenticación y el registro con cuentas en memoria, sin backend ni
+base de datos.
 
-Especificación, plan y tareas: [`specs/001-login-billetera/`](specs/001-login-billetera/).
+| Ruta        | Pantalla         | Especificación                                               |
+| ----------- | ---------------- | ------------------------------------------------------------ |
+| `/login`    | Inicio de sesión | [`specs/001-login-billetera/`](specs/001-login-billetera/)   |
+| `/registro` | Registro         | [`specs/002-registro-usuario/`](specs/002-registro-usuario/) |
+
+Cualquier otra ruta muestra el inicio de sesión.
 
 ## Requisitos
 
-- Node.js 20 LTS o superior y npm 10 o superior.
+- Node.js 22.22 o superior y npm 10 o superior. Las pruebas no arrancan con Node 20: `jsdom` 30
+  exige Node 22.22+.
 
 ## Configuración
 
@@ -29,7 +37,10 @@ VITE_DEMO_USERS=[{"email":"tu.correo@example.com","password":"minimo-8-caractere
   código fuente o en archivos versionados.
 - ⚠️ Al ser una aplicación solo-cliente, el valor de `VITE_DEMO_USERS` queda incluido en el bundle
   compilado. Usa únicamente cuentas ficticias.
-- Si la variable falta o es inválida, la pantalla muestra "Servicio de acceso no disponible".
+- Si la variable falta o es inválida, el login muestra "Servicio de acceso no disponible" y el
+  registro, "Servicio de registro no disponible".
+- Las cuentas que se crean en `/registro` se agregan en memoria a las de `VITE_DEMO_USERS`: se
+  puede iniciar sesión con ellas hasta recargar la página. No se guardan en el navegador.
 
 ## Scripts
 
@@ -50,17 +61,27 @@ Clean Architecture ligera. Las dependencias apuntan hacia el dominio y ESLint lo
 
 ```text
 src/
-├── domain/          # Tipos, reglas de validación y textos. Sin React.
-├── application/     # Caso de uso `authenticate` y puerto `AuthGateway`
-├── infrastructure/  # `InMemoryAuthGateway` (simulación, 1 s) y `loadDemoAccounts`
+├── domain/          # Tipos (auth, registration, securityEvents), validación y textos. Sin React.
+├── application/     # Casos de uso `authenticate` y `register`; puertos `AuthGateway`,
+│                    # `RegistrationGateway` y `SecurityEventLogger`
+├── infrastructure/  # `DemoAccountStore` (almacén compartido), `InMemoryAuthGateway`,
+│                    # `InMemoryRegistrationGateway` (simulación, 1 s),
+│                    # `InMemorySecurityEventLogger` y `loadDemoAccounts`
 ├── ui/
 │   ├── styles/      # Tokens de Figma (`tokens.css`) y estilos globales
 │   ├── components/  # Button, TextField, PasswordField, Checkbox, SocialButton, Divider, Alert
-│   ├── layout/      # BrandPanel
-│   └── features/login/  # LoginScreen, LoginForm, WelcomeView, reducer y hook
-├── App.tsx
-└── main.tsx         # Raíz de composición (inyección de dependencias)
+│   ├── layout/      # AuthLayout (dos paneles) y BrandPanel
+│   ├── routing/     # useRoute: /login y /registro sobre la History API, sin dependencias
+│   ├── features/login/     # LoginForm, WelcomeView, reducer y hook
+│   └── features/registro/  # RegisterForm, TermsDialog, reducer y hook
+├── App.tsx          # Rutas, títulos y mensaje de éxito del registro
+└── main.tsx         # Raíz de composición: un almacén y un logger compartidos
 ```
+
+**Eventos de seguridad** (Constitución 5.5 y 8.7): los casos de uso registran `login_succeeded`,
+`login_failed`, `registration_succeeded` y `registration_rejected` (con el motivo) mediante el
+puerto `SecurityEventLogger`. Los eventos solo llevan tipo, motivo y fecha; nunca nombre, correo
+ni contraseña. El adaptador de la demo los guarda en memoria y los cuenta por tipo.
 
 Las pruebas viven junto al código (`*.test.ts(x)`). Cada caso se nombra con el escenario o
 requisito que verifica (por ejemplo, `US2-1`, `FR-012`) para mantener la trazabilidad.
@@ -73,5 +94,8 @@ requisito que verifica (por ejemplo, `US2-1`, `FR-012`) para mantener la trazabi
   en `src/ui/styles/tokens.css`). Detalle en `specs/001-login-billetera/research.md` (R3).
 - Los iconos de Google, Apple y del control de visibilidad son los marcadores de posición del
   diseño de Figma.
-- Fuera de alcance: recuperar contraseña, registro, acceso con Google/Apple, persistencia de
-  "Recordarme" y bloqueo por intentos fallidos. Al activarlos se muestra un aviso.
+- Fuera de alcance: recuperar contraseña, acceso o registro con Google/Apple, persistencia de
+  "Recordarme" y bloqueo por intentos fallidos. Al activarlos se muestra un aviso ("Función no
+  disponible en esta demostración" en el login, "Próximamente" en el registro).
+- Excepciones aprobadas a la Constitución (contraseñas en memoria y colores ajustados): ver
+  `specs/002-registro-usuario/plan.md`, sección "Excepciones a la Constitución".

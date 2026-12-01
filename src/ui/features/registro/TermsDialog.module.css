@@ -1,0 +1,36 @@
+.dialog {
+  width: min(480px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: 24px;
+  border: none;
+  border-radius: var(--radius-card);
+  background: var(--neutral-0);
+  color: var(--neutral-900);
+}
+
+.dialog::backdrop {
+  background: rgb(22 24 44 / 50%);
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.body {
+  overflow-y: auto;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--neutral-700);
+}
+
+.body p {
+  margin: 0 0 12px;
+}

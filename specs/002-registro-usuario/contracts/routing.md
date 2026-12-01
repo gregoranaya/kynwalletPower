@@ -6,8 +6,8 @@ Contrato entre `App`, las pantallas y el navegador (FR-011, FR-011b, FR-019; res
 
 | Dirección | Pantalla | Título del documento |
 |---|---|---|
-| `/login` | Inicio de sesión (`001-login-billetera`) | "Iniciar sesión · KynWallet" |
-| `/registro` | Registro (esta funcionalidad) | "Crear cuenta · KynWallet" |
+| `/login` | Inicio de sesión (`001-login-billetera`) | "KynWallet · Iniciar sesión" |
+| `/registro` | Registro (esta funcionalidad) | "KynWallet · Crear cuenta" |
 | Cualquier otra (incluida `/`) | Se reemplaza por `/login` sin agregar una entrada al historial | — |
 
 ## Hook `useRoute`

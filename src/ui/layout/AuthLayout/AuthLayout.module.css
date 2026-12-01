@@ -1,4 +1,5 @@
-/* FR-018: sin scroll horizontal desde 320px (research.md R10). */
+/* Sin scroll horizontal desde 320px (001 FR-018, 002 FR-023). En escritorio, la columna de marca
+   queda fija; si el panel se oculta en móvil, el formulario ocupa todo el ancho. */
 .screen {
   display: flex;
   flex-direction: column;

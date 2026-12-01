@@ -16,7 +16,7 @@ Textos exactos en español, tal como figuran en el diseño de Figma (nodo `2:2`)
 | Enviar | `button` "Iniciar sesión" | En carga: `aria-busy=true`, deshabilitado, texto "Iniciando sesión…" |
 | Separador | texto "o continúa con" | Decorativo |
 | Google / Apple | `button` "Google", `button` "Apple" | Muestran el aviso |
-| Registro | `button` "Regístrate" precedido por "¿No tienes cuenta?" | Muestra el aviso |
+| Registro | `button` "Regístrate" precedido por "¿No tienes cuenta?" | Navega a `/registro` (002-registro-usuario, FR-019) |
 
 **Errores por campo**: texto bajo el campo, vinculado con `aria-describedby`; el campo lleva
 `aria-invalid=true`.
@@ -28,6 +28,7 @@ Textos exactos en español, tal como figuran en el diseño de Figma (nodo `2:2`)
 | Credenciales incorrectas | `alert` | "Correo o contraseña incorrectos" |
 | No disponible | `alert` | "Servicio de acceso no disponible. Intenta más tarde." |
 | Función fuera de alcance | `status` | "Función no disponible en esta demostración" |
+| Registro exitoso (002) | `status` | "Tu cuenta fue creada. Inicia sesión para continuar." Ver `specs/002-registro-usuario/contracts/routing.md` (M1–M6) |
 
 ## Vista de bienvenida
 

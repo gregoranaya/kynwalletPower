@@ -179,3 +179,52 @@ código (`*.test.ts(x)`).
 | Decisión | Por qué | Alternativa rechazada porque |
 |---|---|---|
 | Enrutador propio en lugar de una librería de enrutado | Solo hay dos rutas sin parámetros (KISS/YAGNI, Constitución 7.4) | `react-router` agrega una dependencia, su auditoría de licencias y una API mucho mayor de lo que se usa; ver research R1 |
+
+## Implementation Notes (2026-12-01)
+
+- **Node 22.22 o superior**: `jsdom` 30 y `undici` 8 (ya fijados en el lockfile de `001`) no
+  arrancan con Node 20. Se actualizaron `engines.node` (`>=22.22`) y el README. Verificado con
+  Node 22.23.5.
+- **Auditoría de dependencias**: la línea base de `001` fallaba `audit:deps` por advisories nuevos
+  en `cross-spawn` (crítico) y `undici` (alto), dependencias transitivas de herramientas de
+  desarrollo. Se aplicó `npm audit fix` sin cambios incompatibles (`cross-spawn` 7.1.2, `undici`
+  8.14.0 y 6.29.1). Quedan 13 moderadas, por debajo del umbral `high` (Constitución 7.3).
+- **`TERMS_TEXT`** se exporta aparte de `MESSAGES` (es un arreglo de párrafos, no un mensaje).
+- **Títulos del documento**: se usa el formato existente de `index.html` ("KynWallet · Iniciar
+  sesión", "KynWallet · Crear cuenta"); `contracts/routing.md` se actualizó.
+- **`<dialog>` en jsdom**: confirmado que jsdom 30 no implementa `showModal()`/`close()`; el stub
+  de `src/test/setup.ts` los cubre (research R7).
+- **Regla de capas en pruebas**: las pruebas de `application/` no pueden importar
+  infraestructura, así que usan `src/test/securityEventSpy.ts`. `recordSafely` (en
+  `application/`) centraliza E7 para ambos casos de uso.
+- **Props agregadas a componentes compartidos**: `Checkbox` también recibe `onBlur` (para la
+  validación al salir de la casilla) y `Button` recibe `ref` (para devolver el foco al enlace de
+  términos). Sin cambios de comportamiento en `001`.
+- **TDD**: algunas pruebas pasaron al escribirse porque el comportamiento ya existía desde fases
+  anteriores: US2-2 y US2-3 (validación de la Phase 2) y US4 (`PasswordField` de `001`). En
+  `useRoute` (T013/T014) la prueba y la implementación se escribieron en el mismo paso.
+- **Validación manual (2026-12-01, Chrome, `npm run dev`)**: los 13 escenarios de quickstart.md
+  pasan. Resultado por escenario:
+  1. Registro de "Ana Pérez" con "Creando cuenta…" y llegada a `/login` con el mensaje de éxito
+     y el foco en el correo: ✅
+  2. Inicio de sesión con " ANA.PEREZ@example.test " → "¡Bienvenido, Ana Pérez!": ✅
+  3. Correo duplicado → alerta con "Inicia sesión", contraseñas vacías y foco en el correo: ✅
+  4. Formulario vacío → cinco mensajes y foco en "Nombre completo": ✅
+  5. Contraseñas distintas al salir del campo → "Las contraseñas no coinciden": ✅
+  6. Sin la casilla → "Debes aceptar los términos y condiciones": ✅
+  7. Diálogo modal con el foco dentro; Escape lo cierra, el foco vuelve al enlace y los datos
+     se conservan: ✅
+  8. Google → "Próximamente": ✅
+  9. "Inicia sesión", "Regístrate", atrás y adelante del navegador, títulos y foco en el `h1`: ✅
+  10. Tras recargar, la cuenta de Ana ya no existe y no hay mensaje de éxito: ✅
+  11. `/otra-ruta` → `/login`: ✅
+  12. 320 px (medido en un `iframe`) y 517 px (mínimo de la ventana): solo el formulario y sin
+      scroll horizontal; 960 y 1440 px: dos paneles: ✅
+  13. Teclado: cubierto por la prueba automatizada de orden de tabulación; foco visible: ✅
+- **Defecto encontrado y corregido en la validación**: con `StrictMode` (solo en desarrollo), el
+  `h1` "Crea tu cuenta" quedaba enfocado al cargar, porque el efecto de foco se ejecutaba dos
+  veces. Se reemplazó la bandera de "primer render" por la última ruta enfocada, se agregó una
+  prueba de regresión en `src/App.test.tsx` y se quitó el anillo de foco de los `h1`
+  (enfocables solo por programa).
+- La única clave en `localStorage` durante la validación (`position-logo`) la crea un widget de
+  extensión del navegador, no la app: el código no usa almacenamiento del navegador (FR-014).

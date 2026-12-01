@@ -1,4 +1,9 @@
-import { initialLoginState, loginReducer, type LoginState } from './loginReducer';
+import {
+  createInitialLoginState,
+  initialLoginState,
+  loginReducer,
+  type LoginState,
+} from './loginReducer';
 
 const filled: LoginState = {
   ...initialLoginState,
@@ -103,5 +108,30 @@ describe('loginReducer', () => {
     const noticed = loginReducer(filled, { type: 'showNotice', message: 'Aviso' });
     expect(noticed.notice).toBe('Aviso');
     expect(loginReducer(noticed, { type: 'submit' }).notice).toBeNull();
+  });
+});
+
+describe('loginReducer · mensaje de éxito del registro (002, data-model.md LoginFormState.successMessage)', () => {
+  const withMessage = createInitialLoginState(
+    'Tu cuenta fue creada. Inicia sesión para continuar.',
+  );
+
+  it('createInitialLoginState asigna el mensaje; sin argumento queda en null', () => {
+    expect(withMessage.successMessage).toBe('Tu cuenta fue creada. Inicia sesión para continuar.');
+    expect(createInitialLoginState().successMessage).toBeNull();
+    expect(initialLoginState.successMessage).toBeNull();
+  });
+
+  it('US1-3: change lo descarta', () => {
+    const next = loginReducer(withMessage, { type: 'change', field: 'email', value: 'a' });
+    expect(next.successMessage).toBeNull();
+  });
+
+  it('US1-3: submit lo descarta', () => {
+    expect(loginReducer(withMessage, { type: 'submit' }).successMessage).toBeNull();
+  });
+
+  it('logout vuelve al estado inicial sin mensaje', () => {
+    expect(loginReducer(withMessage, { type: 'logout' }).successMessage).toBeNull();
   });
 });

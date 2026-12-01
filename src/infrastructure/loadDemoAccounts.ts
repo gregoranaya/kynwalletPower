@@ -1,7 +1,10 @@
 import type { DemoAccount } from '@/domain/auth';
-import { isValidEmail, isValidPasswordLength, normalizeEmail } from '@/domain/validation';
-
-const DISPLAY_NAME_MAX_LENGTH = 80;
+import {
+  DISPLAY_NAME_MAX_LENGTH,
+  isValidEmail,
+  isValidPasswordLength,
+  normalizeEmail,
+} from '@/domain/validation';
 
 function toAccount(value: unknown): DemoAccount | null {
   if (typeof value !== 'object' || value === null) return null;

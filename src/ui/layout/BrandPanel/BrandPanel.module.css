@@ -105,3 +105,10 @@
     color: var(--on-brand-soft);
   }
 }
+
+/* 002 FR-023: el registro muestra solo el formulario por debajo de 960px (research.md R9). */
+@media (max-width: 959px) {
+  .hiddenOnMobile {
+    display: none;
+  }
+}

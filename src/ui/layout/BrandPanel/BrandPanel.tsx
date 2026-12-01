@@ -1,24 +1,27 @@
+import type { ReactNode } from 'react';
 import logoMark from '@/ui/assets/logo-mark.svg';
 import styles from './BrandPanel.module.css';
 
-/** Panel de marca del diseño (Figma, nodo 2:3). */
-export function BrandPanel() {
+type BrandPanelProps = {
+  title: ReactNode;
+  subtitle: string;
+  /** Oculta el panel completo por debajo de 960 px (002 FR-023). */
+  hideOnMobile?: boolean;
+};
+
+/** Panel de marca del diseño (Figma, nodos 2:3 y 31:3). */
+export function BrandPanel({ title, subtitle, hideOnMobile = false }: BrandPanelProps) {
+  const className = [styles.panel, hideOnMobile && styles.hiddenOnMobile].filter(Boolean).join(' ');
   return (
-    <header className={styles.panel}>
+    <header className={className}>
       <div className={styles.logo}>
         <img src={logoMark} alt="" width={20} height={44} />
         <span className={styles.logoText}>KynWallet</span>
       </div>
 
       <div className={styles.headline}>
-        <p className={styles.title}>
-          Tu dinero,
-          <br />
-          sin fronteras.
-        </p>
-        <p className={styles.subtitle}>
-          Envía, recibe y paga en segundos. Una billetera pensada para tu día a día.
-        </p>
+        <p className={styles.title}>{title}</p>
+        <p className={styles.subtitle}>{subtitle}</p>
       </div>
 
       <div className={styles.card} aria-hidden="true">

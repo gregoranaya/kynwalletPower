@@ -49,3 +49,12 @@ Variable definida en `.env.local` (no versionado). Formato JSON:
 `loadDemoAccounts(raw: string | undefined): DemoAccount[] | null` devuelve `null` si la
 variable falta, el JSON es inválido, alguna cuenta incumple las reglas de
 [data-model.md](../data-model.md#demoaccount-dominio) o hay correos duplicados.
+
+## Cambios introducidos por `002-registro-usuario`
+
+- `InMemoryAuthGateway` recibe un `DemoAccountStore` compartido con el registro en lugar de un
+  arreglo de cuentas; C1–C6 no cambian. Ver
+  `specs/002-registro-usuario/contracts/registration-gateway.md`.
+- El caso de uso pasa a ser `createAuthenticate(gateway, logger, now?)` y registra
+  `login_succeeded` / `login_failed` sin datos personales. Ver
+  `specs/002-registro-usuario/contracts/security-events.md`.

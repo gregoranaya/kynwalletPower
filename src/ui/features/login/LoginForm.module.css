@@ -17,6 +17,12 @@
   color: var(--neutral-900);
 }
 
+.title:focus,
+.title:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
 .subtitle {
   margin: 0;
   font-size: 16px;

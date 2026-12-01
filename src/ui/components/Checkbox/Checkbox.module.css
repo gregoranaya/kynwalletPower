@@ -42,3 +42,24 @@
   color: var(--neutral-700);
   cursor: pointer;
 }
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wrapper {
+  flex-wrap: wrap;
+}
+
+.invalid {
+  border-color: var(--danger-600);
+}
+
+.error {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger-600);
+}
